@@ -1,0 +1,17 @@
+node_modules
+**/node_modules
+.turbo
+**/.turbo
+.git
+.gitignore
+.env
+.env.*
+dist
+**/dist
+.next
+**/.next
+coverage
+**/coverage
+npm-debug.log*
+Dockerfile*
+docker-compose*.yml

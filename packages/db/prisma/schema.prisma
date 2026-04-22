@@ -1,0 +1,12 @@
+// Starter Prisma schema.
+// Define your own models here, then run:
+// npm run db:migrate -- --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}

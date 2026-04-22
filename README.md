@@ -1,159 +1,92 @@
-# Turborepo starter
+# Turborepo Fullstack Starter Template
 
-This Turborepo starter is maintained by the Turborepo core team.
+Template repository for a fullstack monorepo with:
 
-## Using this example
+- `apps/web`: Next.js frontend
+- `apps/api`: NestJS backend
+- `packages/db`: Prisma schema + client
+- `docker-compose` dev and production-like workflows
 
-Run the following command:
+## Create a new project from this template
 
-```sh
-npx create-turbo@latest
-```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+1. Use this repository as a template in GitHub (recommended), or clone it.
+2. Rename project identifiers as needed (`package.json` name, app titles, ports).
+3. Copy env template:
 
 ```sh
-cd my-turborepo
-turbo build
+cp .env.docker.example .env.docker
 ```
 
-Without global `turbo`, use your package manager:
+## Quick start (Docker, recommended)
+
+Start infrastructure and services:
 
 ```sh
-cd my-turborepo
-npx turbo build
-npm dlx turbo build
-npm exec turbo build
+npm run docker:dev:init
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Then define your own Prisma schema/migrations before building features.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+Open:
+
+- Web: [http://localhost:3000](http://localhost:3000)
+- API: [http://localhost:4000/health](http://localhost:4000/health)
+
+## Common commands
 
 ```sh
-turbo build --filter=docs
+npm run docker:dev:up
+npm run docker:dev:down
+npm run docker:dev:logs
+npm run docker:dev:reset
+npm run docker:dev:migrate
+npm run docker:dev:psql
 ```
 
-Without global `turbo`:
+## Define your own database
+
+This template intentionally ships without a domain schema/migration/seed.
+
+1. Edit `packages/db/prisma/schema.prisma` with your own models.
+2. Create your first migration:
 
 ```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
+npm run db:migrate -- --name init
 ```
 
-### Develop
+3. (Optional) Add seed data:
+   - create `packages/db/prisma/seed.ts`
+   - add script in `packages/db/package.json`:
 
-To develop all apps and packages, run the following command:
+```json
+"db:seed": "tsx prisma/seed.ts"
+```
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+   - optionally add root helper script in `package.json`:
+
+```json
+"db:seed": "npm run -w @repo/db db:seed"
+```
+
+4. Regenerate Prisma client after schema changes:
 
 ```sh
-cd my-turborepo
-turbo dev
+npm run db:generate
 ```
 
-Without global `turbo`, use your package manager:
+## Non-Docker workflow
 
 ```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
+npm install
+npm run db:generate
+npm run dev
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+## Production-like compose flow
 
 ```sh
-turbo dev --filter=web
+cp .env.docker.example .env.docker
+npm run docker:prod:up
 ```
 
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+This runs migrations (`db:deploy`) before the API starts.
